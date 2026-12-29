@@ -1,0 +1,7 @@
+# Never publish a signing key
+*.keystore*
+*.jks
+*.p12
+signingkey*
+keystore.properties
+__pycache__/

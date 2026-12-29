@@ -1,0 +1,32 @@
+{
+  "name": "Minamo",
+  "badgeLabel": "MINAMO",
+  "signingKey": "abd0d56a18da66fa600e7e1cbf66e3abbb49c76d18733aa83ceb226c7e280cc7",
+  "contact": {
+    "website": "https://github.com/Arihany/Minamo_extension"
+  },
+  "extensionList": {
+    "extensions": [
+      {
+        "name": "Aniweek",
+        "packageName": "eu.kanade.tachiyomi.animeextension.ko.aniweek",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/Arihany/Minamo_extension/main/apk/aniyomi-ko.aniweek-v16.25.apk",
+          "iconUrl": "https://raw.githubusercontent.com/Arihany/Minamo_extension/main/icon/eu.kanade.tachiyomi.animeextension.ko.aniweek.png"
+        },
+        "extensionLib": "16",
+        "versionCode": 25,
+        "versionName": "16.25",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": 4565983297271071094,
+            "name": "Aniweek",
+            "language": "ko",
+            "homeUrl": "https://a101.aniweek.com"
+          }
+        ]
+      }
+    ]
+  }
+}
