@@ -11,12 +11,12 @@
         "name": "Aniweek",
         "packageName": "eu.kanade.tachiyomi.animeextension.ko.aniweek",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/Arihany/Minamo_extension/main/apk/aniyomi-ko.aniweek-v16.29.apk",
+          "apkUrl": "https://raw.githubusercontent.com/Arihany/Minamo_extension/main/apk/aniyomi-ko.aniweek-v16.30.apk",
           "iconUrl": "https://raw.githubusercontent.com/Arihany/Minamo_extension/main/icon/eu.kanade.tachiyomi.animeextension.ko.aniweek.png"
         },
         "extensionLib": "16",
-        "versionCode": 29,
-        "versionName": "16.29",
+        "versionCode": 30,
+        "versionName": "16.30",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
