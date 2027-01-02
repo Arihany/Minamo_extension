@@ -11,12 +11,12 @@
         "name": "11toon",
         "packageName": "eu.kanade.tachiyomi.extension.ko.toon11",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/Arihany/Minamo_extension/main/apk/tachiyomi-ko.toon11-v1.6.13.apk",
+          "apkUrl": "https://raw.githubusercontent.com/Arihany/Minamo_extension/main/apk/tachiyomi-ko.toon11-v1.6.16.apk",
           "iconUrl": "https://raw.githubusercontent.com/Arihany/Minamo_extension/main/icon/eu.kanade.tachiyomi.extension.ko.toon11.png"
         },
         "extensionLib": "1.6",
-        "versionCode": 106013,
-        "versionName": "1.6.13",
+        "versionCode": 106016,
+        "versionName": "1.6.16",
         "contentWarning": "CONTENT_WARNING_MIXED",
         "sources": [
           {
