@@ -1,0 +1,11 @@
+{
+  "tag_name": "DMD-0.11.32",
+  "body": "### 만화 보기\n- 작은 그림을 화면에 맞게 더 선명하게 키워 주는 '화질 개선'이 생겼습니다. 기본으로 켜져 있고, 기기가 느리면 스스로 꺼집니다. 뷰어 설정에서 바꿀 수 있습니다.\n- 선명도가 모든 페이지에 더 자연스럽게 적용됩니다. 기본값이 40으로 바뀌었고, 전에 바꾼 값도 40에서 새로 시작합니다.\n\n### 영상 보기\n- 작은 창(PiP)에 이전 화와 다음 화 버튼이 생겼습니다.\n\n### 찾아보기\n- 소스 화면에서 옆으로 밀어 인기, 최신 같은 목록을 넘길 수 있습니다.\n- 확장의 설정을 바꾸고 돌아오면 목록에 바로 반영됩니다.\n- 11toon을 1.6.16으로 업데이트하면 설정에서 숨길 장르를 고를 수 있습니다. 고른 장르는 인기와 최신에서 계속 숨겨집니다.\n\n### TV\n- TV 방송을 애니와 따로 모아 봅니다. 라이브러리, 활동, 다운로드 설정도 나뉩니다.\n- Minamo TV 스토어가 기본으로 들어 있습니다. 확장 관리에서 설치할 수 있습니다.",
+  "html_url": "https://github.com/Arihany/Minamo_extension/tree/app",
+  "assets": [
+    {
+      "name": "Minamo-DMD-0.11.32-arm64-v8a.apk",
+      "browser_download_url": "https://raw.githubusercontent.com/Arihany/Minamo_extension/app/Minamo-DMD-0.11.32-arm64-v8a.apk"
+    }
+  ]
+}
