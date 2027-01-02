@@ -1,0 +1,33 @@
+{
+  "name": "Minamo TV",
+  "type": "tv",
+  "badgeLabel": "MINAMO",
+  "signingKey": "abd0d56a18da66fa600e7e1cbf66e3abbb49c76d18733aa83ceb226c7e280cc7",
+  "contact": {
+    "website": "https://github.com/Arihany/Minamo_extension"
+  },
+  "extensionList": {
+    "extensions": [
+      {
+        "name": "KOTBC",
+        "packageName": "eu.kanade.tachiyomi.animeextension.ko.kotbc",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/Arihany/Minamo_extension/main/apk/aniyomi-ko.kotbc-v16.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/Arihany/Minamo_extension/main/icon/eu.kanade.tachiyomi.animeextension.ko.kotbc.png"
+        },
+        "extensionLib": "16",
+        "versionCode": 1,
+        "versionName": "16.1",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": 393461484290886595,
+            "name": "KOTBC",
+            "language": "ko",
+            "homeUrl": "https://k19.kotbc2.com"
+          }
+        ]
+      }
+    ]
+  }
+}

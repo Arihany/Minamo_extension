@@ -14,6 +14,7 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
+from threading import Lock
 
 ROOT = Path(__file__).resolve().parent
 WORKSPACE = ROOT.parent
@@ -28,7 +29,7 @@ CONTENT_WARNINGS = ["UNSPECIFIED", "SAFE", "MIXED", "NSFW"]
 
 @dataclass
 class Extension:
-    store: str  # The app keeps manga and anime stores apart, so each has its own index
+    store: str  # Manga, anime and TV each have their own index
     repo: Path
     module: str
     tasks: list[str]
@@ -42,7 +43,18 @@ EXTENSIONS = [
     # Its assembleDebug doesn't write the metadata
     Extension("manga", WORKSPACE / "11t/extensions-source", "ko.toon11", ["assembleDebug", "generateSourceInfo"]),
     Extension("anime", WORKSPACE / "aniweek/anime-extensions", "ko.aniweek", ["assembleDebug"]),
+    Extension("tv", WORKSPACE / "aniweek/anime-extensions", "ko.kotbc", ["assembleDebug"]),
 ]
+
+# What a store's index has of its own. A TV store is added among the anime stores, where its type sets it apart.
+STORES = {
+    "manga": {"name": "Minamo"},
+    "anime": {"name": "Minamo"},
+    "tv": {"name": "Minamo TV", "type": "tv"},
+}
+
+# Two Gradle builds in the same repository would fight over its locks
+REPO_LOCKS = {extension.repo: Lock() for extension in EXTENSIONS}
 
 ANDROID_HOME = Path(os.environ.get("ANDROID_HOME") or Path(os.environ["LOCALAPPDATA"]) / "Android/Sdk")
 JAVA_HOME = Path(os.environ.get("JAVA_HOME") or "C:/Program Files/Android/Android Studio/jbr")
@@ -65,7 +77,8 @@ def build(extension: Extension):
     """Returns the metadata of the extension and its freshly built, checked APK."""
     tasks = [f":src:{extension.module.replace('.', ':')}:{task}" for task in extension.tasks]
     env = os.environ | {"JAVA_HOME": str(JAVA_HOME), "ANDROID_HOME": str(ANDROID_HOME)}
-    run(extension.repo / "gradlew.bat", *tasks, "--console=plain", cwd=extension.repo, env=env)
+    with REPO_LOCKS[extension.repo]:
+        run(extension.repo / "gradlew.bat", *tasks, "--console=plain", cwd=extension.repo, env=env)
 
     info = json.loads((extension.dir / "build/keiyoushi-source-info.json").read_text(encoding="utf-8"))
     output_dir = extension.dir / "build/outputs/apk/debug"
@@ -156,7 +169,7 @@ def main():
 
     for store, extensions in stores.items():
         index = {
-            "name": "Minamo",
+            **STORES[store],
             "badgeLabel": "MINAMO",
             "signingKey": SIGNING_KEY,
             "contact": {"website": WEBSITE},
